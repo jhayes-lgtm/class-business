@@ -53,6 +53,9 @@ th:first-child,td:first-child{text-align:left}
 .cover{text-align:center;padding:60px 20px}
 .cover h1{font-size:38px;color:var(--navy);margin:0}
 .hide{display:none!important}
+.pic{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:4px 0 8px}
+.qa a{color:var(--teal-d);word-break:break-all}
+@media print{.pic{break-inside:avoid}}
 @media print{
   header,.noprint{display:none!important}
   body{background:#fff}
@@ -77,6 +80,13 @@ function weekState(w, data) {
   for (let i = 0; i < n; i++) if ((data.ans[w + "." + i] || "").trim()) return "prog";
   return "todo";
 }
+const IMGOK = v => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v || "");
+function showAns(f, v) {
+  v = v || "";
+  if (f.ty === "i") return IMGOK(v) ? `<img class="pic" src="${v}" alt="">` : `<p>—</p>`;
+  if (f.ty === "u" && /^https?:\/\//i.test(v.trim())) return `<p><a href="${esc(v.trim())}" target="_blank" rel="noopener">${esc(v.trim())}</a></p>`;
+  return `<p>${esc(v || "—")}</p>`;
+}
 const doneCount = data => Object.keys(data.done).filter(k => data.done[k]).length;
 function portfolioBody(data) {
   const r = data.student.role, c = data.company || {};
@@ -87,7 +97,7 @@ function portfolioBody(data) {
   WEEKS.forEach((w,i) => {
     const n = i+1; if (!data.done[n]) return;
     const t = w.t[r];
-    h += `<div class="pf-week"><div class="mut">Week ${n} · ${w.theme}</div><h2>${esc(t[0])}</h2><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4><p>${esc(data.ans[n+"."+j]||"—")}</p>`).join("")}</div></div>`;
+    h += `<div class="pf-week"><div class="mut">Week ${n} · ${w.theme}</div><h2>${esc(t[0])}</h2><div class="mut">${esc(t[3]||"")}</div><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4>${showAns(f, data.ans[n+"."+j])}`).join("")}</div></div>`;
   });
   if (!doneCount(data)) h += `<p class="mut">No completed tasks yet. Mark tasks complete to add them here.</p>`;
   return h;

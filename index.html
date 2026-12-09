@@ -49,6 +49,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);border-col
 .cover h1{font-size:38px;color:var(--navy);margin:0}
 .saved{font-size:13px;color:var(--ok);min-height:20px}
 .hide{display:none!important}
+.pic{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:8px;display:block;margin:4px 0 8px}
+.qa .pic{max-height:none}
+.upl{background:#f7f9fc;border:2px dashed #c4ccdb;border-radius:10px;padding:12px}
+.qa a{color:var(--teal-d);word-break:break-all}
+@media print{.pic{break-inside:avoid}}
 @media print{
 header,.noprint{display:none!important}
 body{background:#fff}
@@ -109,14 +114,44 @@ function homeHTML() {
   ${!(data.company.name||"").trim() ? `<p>👉 Start by filling in your <a href="#" onclick="go('company');return false">Company profile</a>.</p>` : ""}</div>
   <div class="grid">${WEEKS.map((w,i) => { const s = weekState(i+1), t = w.t[r]; return `<button class="week" onclick="go(${i+1})"><span class="mut">Week ${i+1} · ${esc(w.theme)}</span><b>${esc(t[0])}</b><span class="chip ${CHIP[s][0]}">${CHIP[s][1]}</span></button>`; }).join("")}</div>`;
 }
+const IMGOK = v => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v || "");
+function imgBox(id, val) {
+  const ok = IMGOK(val);
+  return `${ok ? `<img class="pic" src="${val}" alt="Your upload">` : ""}<label class="btn sec" style="margin:0">${ok ? "Replace image" : "Choose image"}<input type="file" accept="image/*" class="hide" onchange="setImg('${id}',this)"></label>${ok ? ` <button class="btn sec" onclick="clearImg('${id}')">Remove</button>` : ""} <span class="mut" id="${id}_m">Photo, screenshot or exported PNG/JPG</span>`;
+}
 function fieldHTML(f, id, val) {
+  if (f.ty === "i") return `<div class="upl" id="${id}">${imgBox(id, val)}</div>`;
+  if (f.ty === "u") return `<input type="text" inputmode="url" placeholder="Paste a link (Canva, Google Slides, YouTube...). Set sharing to 'Anyone with the link can view'" id="${id}" value="${esc(val)}" oninput="setAns(this)">`;
   if (f.ty === "l") return `<textarea id="${id}" oninput="setAns(this)">${esc(val)}</textarea>`;
   return `<input type="${f.ty==="n"?"number":"text"}" ${f.ty==="n"?'step="any"':""} id="${id}" value="${esc(val)}" oninput="setAns(this)">`;
 }
+function showAns(f, v) {
+  v = v || "";
+  if (f.ty === "i") return IMGOK(v) ? `<img class="pic" src="${v}" alt="">` : `<p>—</p>`;
+  if (f.ty === "u" && /^https?:\/\//i.test(v.trim())) return `<p><a href="${esc(v.trim())}" target="_blank" rel="noopener">${esc(v.trim())}</a></p>`;
+  return `<p>${esc(v || "—")}</p>`;
+}
+function setImg(id, inp) {
+  const file = inp.files[0]; if (!file) return;
+  const m = $("#" + id + "_m"); m.textContent = "Processing...";
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onerror = () => { m.textContent = "That file isn't an image we can read. Try PNG or JPG."; URL.revokeObjectURL(url); };
+  img.onload = () => {
+    const sc = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const [w, j] = id.slice(1).split("_"); data.ans[w + "." + j] = c.toDataURL("image/jpeg", 0.78); save();
+    $("#" + id).innerHTML = imgBox(id, data.ans[w + "." + j]);
+    if (mem) $("#" + id + "_m").textContent = "⚠ This browser is out of space. Download your work now.";
+  };
+  img.src = url;
+}
+function clearImg(id) { const [w, j] = id.slice(1).split("_"); data.ans[w + "." + j] = ""; save(); $("#" + id).innerHTML = imgBox(id, ""); }
 function weekHTML(n) {
   const w = WEEKS[n-1], t = w.t[data.student.role], done = !!data.done[n];
   return `<div class="card noprint"><div class="row" style="justify-content:space-between"><button class="btn sec" onclick="go('home')">← All weeks</button><span class="mut">Week ${n} of ${WEEKS.length}</span></div></div>
-  <div class="card"><div class="mut">Week ${n} · ${esc(w.theme)} — ${esc(w.goal)}</div><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p>
+  <div class="card"><div class="mut">Week ${n} · ${esc(w.theme)} — ${esc(w.goal)}</div><h2>${esc(t[0])}</h2>${t[3] ? `<p style="margin:4px 0"><span class="chip todo">${esc(t[3])}</span></p>` : ""}<p>${esc(t[1])}</p>
   ${t[2].map(parse).map((f,j) => `<label for="a${n}_${j}">${esc(f.l)}</label>${fieldHTML(f, `a${n}_${j}`, data.ans[n+"."+j] || "")}`).join("")}
   <div id="saved" class="saved" style="margin-top:10px"></div>
   <div class="row" style="margin-top:8px">
@@ -127,7 +162,7 @@ function weekHTML(n) {
 function setAns(el) { const [w, j] = el.id.slice(1).split("_"); data.ans[w+"."+j] = el.value; save(); }
 function mark(n, v) {
   if (v) { const t = WEEKS[n-1].t[data.student.role][2]; const empty = t.filter((f,j) => !(data.ans[n+"."+j]||"").trim()).length;
-    if (empty) { const el = $("#saved"); el.style.color = "#b42318"; el.textContent = `Answer all ${t.length} questions before marking complete (${empty} left).`; setTimeout(()=>{el.style.color="";},2500); return; } }
+    if (empty) { const el = $("#saved"); el.style.color = "#b42318"; el.textContent = `Finish all ${t.length} parts (including uploads and links) before marking complete (${empty} left).`; setTimeout(()=>{el.style.color="";},2500); return; } }
   data.done[n] = v; save(); render();
 }
 function companyHTML() {
@@ -144,7 +179,7 @@ function portfolioHTML() {
   const co = COMPANY_FIELDS.filter(([k]) => (c[k]||"").trim());
   if (co.length) h += `<div class="pf-week"><h2>Company Overview</h2><div class="qa">${co.map(([k,t,l]) => `<h4>${esc(l)}</h4><p>${esc(c[k])}</p>`).join("")}</div></div>`;
   WEEKS.forEach((w,i) => { const n = i+1; if (!data.done[n]) return; const t = w.t[r];
-    h += `<div class="pf-week"><div class="mut">Week ${n} · ${esc(w.theme)}</div><h2>${esc(t[0])}</h2><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4><p>${esc(data.ans[n+"."+j]||"—")}</p>`).join("")}</div></div>`; });
+    h += `<div class="pf-week"><div class="mut">Week ${n} · ${esc(w.theme)}</div><h2>${esc(t[0])}</h2><div class="mut">${esc(t[3]||"")}</div><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4>${showAns(f, data.ans[n+"."+j])}`).join("")}</div></div>`; });
   if (!doneCount()) h += `<p class="mut">No completed weeks yet. Mark tasks complete to add them here.</p>`;
   return h + "</div>";
 }
