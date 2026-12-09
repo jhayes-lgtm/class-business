@@ -1,9 +1,11 @@
 /* ============================================================
-   WEEKLY TASKS  —  edit this file to change the curriculum.
-   Each week has a theme and one task per role.
-   Task format:  [ "Title", "Instructions", [ fields ] ]
+   WEEKLY TASKS (IB Business Management, SL)  —  edit this file to change the curriculum.
+   Task format:  [ "Title", "Instructions", [ fields ], "IB tag" ]
    Field format: "type|Prompt"   type: s = short answer, l = long answer, n = number
    Role keys: ceo, cfo, cmo, ops (Operations Dept), fin (Finance Dept), mkt (Marketing Dept)
+   NOTE: students' answers are matched by week and question number, so do not
+   reorder or delete questions after students have started.
+   IB tags name the unit and topic. Check them against your own copy of the guide.
    ============================================================ */
 
 const ROLES = {
@@ -15,102 +17,102 @@ const ROLES = {
   mkt: { name: "Marketing Dept.",     title: "Marketing Department",     reports: "Reports to the CMO" }
 };
 
+/* Shared reflection tasks for the last two weeks */
+const FINAL_FIELDS = ["l|Summary of the section I presented","l|Choose TWO IB concepts (Change, Creativity, Ethics, Sustainability). Explain how each shaped decisions in my area. Use examples from my portfolio","l|Evaluate the biggest challenge I faced and what I learned","l|If I started again, what would I do differently and why?"];
+const finalTask = r => ["Final Presentation & Reflection: " + r, "Summarize your section of the final presentation and evaluate your own work.", FINAL_FIELDS, "IB concepts: Change, Creativity, Ethics, Sustainability"];
+
 const WEEKS = [
-{ theme: "Concept & Mission", goal: "Define what the company is and why it exists.", t: {
-  ceo: ["Vision & Mission Statement", "Define the company's reason for existing and where it is headed.", ["s|Company name and tagline","l|Mission statement (2-3 sentences)","l|Vision: where will the company be in 5 years?"]],
-  cfo: ["Financial Goals", "Decide what financial success looks like for the first year.", ["l|What does financial success look like in Year 1?","l|Which 3-5 financial numbers will you track?","l|Why would an investor care about this business?"]],
-  cmo: ["Brand Vision", "Describe the personality and feeling of the brand.", ["s|Brand personality in three words","l|Who is the brand for, and what feeling do you want them to have?","l|Name, slogan and logo ideas"]],
-  ops: ["Operations Overview", "Explain how the product or service will actually be made or delivered.", ["l|How will the product/service be made or delivered?","l|Key resources needed (people, equipment, space, materials)","l|Biggest operational challenge you can foresee"]],
-  fin: ["Financial Vocabulary & Setup", "Build the financial foundation for the team.", ["l|Define revenue, expense, profit and break-even in your own words","l|List 5 types of expenses this business will have"]],
-  mkt: ["Brand Brainstorm", "Generate lots of ideas before choosing the best.", ["l|10 possible company names or slogans","l|Your top 3 and why you chose them"]]
+{ theme: "Business Entity & Objectives", goal: "Decide what kind of business this is and what it is trying to achieve.", t: {
+  ceo: ["Business Entity & Objectives", "Describe the business and set its direction. Justify your decisions.", ["s|Company name and the product/service","l|State the legal type of business entity (sole trader, partnership, private limited company, etc.) and justify the choice (liability, control, finance)","l|Mission and vision statements","l|Outline THREE SMART business objectives. Label each as strategic or tactical"], "Unit 1 · Types of business entity; Business objectives"],
+  cfo: ["Financial Objectives & Needs for Finance", "Explain why the business needs money and what it must achieve financially.", ["l|Explain why the business needs finance at start-up. Give three examples each of capital and revenue expenditure","l|State THREE financial objectives (e.g. profit, cash flow, return on investment)","l|Explain how the financial objectives support the overall business objectives"], "Unit 3 · Introduction to finance"],
+  cmo: ["Marketing & Business Objectives", "Show how marketing helps the business reach its objectives.", ["l|Define marketing. Explain how it supports the business objectives","l|Is the business market-orientated or product-orientated? Justify","l|Is the target market mass or niche? Explain why","s|One SMART marketing objective"], "Unit 4 · Introduction to marketing"],
+  ops: ["Role of Operations", "Explain what operations will actually do.", ["l|Identify the inputs, transformation processes and outputs of the business","l|Does the business provide goods, services or both? Explain how operations differ for each","l|Outline THREE operational objectives (e.g. cost, quality, speed, flexibility, environmental targets)"], "Unit 5 · Role of operations management"],
+  fin: ["Capital & Revenue Expenditure", "Classify the spending the business will make.", ["l|Define revenue, profit, capital expenditure and revenue expenditure in your own words","l|List 10 expected items of spending with amounts. Classify each as capital or revenue expenditure","n|Total capital expenditure ($)","n|Total revenue expenditure ($)"], "Unit 3 · Introduction to finance"],
+  mkt: ["Market & Brand Foundations", "Define the market and brainstorm the brand.", ["l|Define market, market share and market growth","l|Estimate the size of your market and cite your source","l|10 possible names or slogans. Give your top 3 with reasons"], "Unit 4 · Introduction to marketing"]
 }},
-{ theme: "Market & Customer", goal: "Understand who the customers are and what they need.", t: {
-  ceo: ["Problem & Opportunity", "Show that there is a real problem worth solving.", ["l|What problem does our company solve?","l|What evidence shows this problem is real?","l|Why is now the right time?"]],
-  cfo: ["Market Size Estimate", "Estimate how big the opportunity is in dollars.", ["n|Estimated number of potential customers","l|How did you arrive at that number?","n|Average amount a customer might spend per year ($)"]],
-  cmo: ["Customer Personas", "Create a detailed picture of your ideal customers.", ["l|Persona 1: name, age, lifestyle","l|Their needs and frustrations","l|Where they spend their time and what media they use"]],
-  ops: ["Customer Needs → Operations", "Translate what customers want into what operations must deliver.", ["l|Top 3 customer needs and what operations must do to meet each","n|How many customers must we serve per week?"]],
-  fin: ["Market Research Data", "Collect and summarize real survey data.", ["l|Survey at least 10 people. Summarize what you learned","n|Number surveyed","n|Number who said they would buy"]],
-  mkt: ["Competitor Scan", "Study who you are up against.", ["l|Three competitors: strengths and weaknesses of each","l|What gap in the market can we fill?"]]
+{ theme: "Stakeholders & External Environment", goal: "Understand who is affected by the business and what outside forces act on it.", t: {
+  ceo: ["Stakeholder Analysis", "Identify and analyse the people with an interest in the business.", ["l|List internal and external stakeholders","l|Explain the interests and influence of TWO stakeholders","l|Discuss a likely conflict between two stakeholders. Recommend how to resolve it"], "Unit 1 · Stakeholders"],
+  cfo: ["Economic Environment & Finance", "Analyse how the economy affects the finances of the business.", ["l|Analyse how interest rates, inflation, exchange rates and taxation could affect our costs, revenue and finance","l|Recommend one action to reduce our exposure to the most serious risk"], "Unit 1 · External environment (STEEPLE)"],
+  cmo: ["STEEPLE for Marketing", "Examine how outside forces affect customers.", ["l|Complete a STEEPLE analysis (Social, Technological, Economic, Environmental, Political, Legal, Ethical) for our market. One point per factor","l|Select the TWO most important factors and justify your choice"], "Unit 1 · External environment (STEEPLE)"],
+  ops: ["Environment & Operations", "Show how legal and environmental factors shape production.", ["l|Outline legal and environmental factors that affect how we operate (regulations, resource costs, waste)","l|Outline THREE actions to reduce our environmental impact"], "Unit 1 · External environment; Concept: Sustainability"],
+  fin: ["External Data Collection", "Gather real data about the economy.", ["l|Find 3 pieces of external data (e.g. inflation, interest rate, minimum wage) and cite the source of each","l|Explain how each could change our costs or revenue"], "Unit 1 · External environment"],
+  mkt: ["Competitor Scan & SWOT", "Study competitors and assess the business.", ["l|Three competitors: strengths and weaknesses of each","l|SWOT analysis of our business (at least two points per quadrant)","l|Which opportunity should we prioritize? Justify"], "Unit 1 · SWOT analysis; Unit 4 · Marketing planning"]
 }},
-{ theme: "Product & Value Proposition", goal: "Pin down exactly what we sell and why it is better.", t: {
-  ceo: ["Value Proposition", "Explain the unique value you give customers.", ["l|Describe the product/service","l|Our unique value statement (1-2 sentences)","l|Why will customers choose us over others?"]],
-  cfo: ["Cost to Deliver", "Work out what it costs to make or deliver one unit.", ["n|Cost to make/deliver one unit ($)","l|List each cost component","n|Target gross margin (%)"]],
-  cmo: ["Positioning Statement", "Write: For [target customer] who [need], our [product] is a [category] that [benefit], unlike [competitor].", ["l|Positioning statement","l|Our single biggest differentiator"]],
-  ops: ["Process Map", "Map each step from customer order to delivery.", ["l|Steps from order to delivery, in order","l|Where could delays or errors happen?","n|Minutes needed per unit"]],
-  fin: ["Unit Cost Table", "Itemize costs for a single unit.", ["l|Cost line items with dollar amounts","n|Total unit cost ($)"]],
-  mkt: ["Product Messaging", "Write the words that sell the product.", ["s|Headline","l|Three benefit statements","s|Tagline"]]
+{ theme: "Market Research & Marketing Planning", goal: "Gather evidence that customers want what we plan to sell.", t: {
+  ceo: ["Evidence & Decision", "Judge whether the research supports going ahead.", ["l|Summarize the market research evidence so far","l|Evaluate whether the evidence is strong enough to proceed. Note limitations","s|Decision: proceed, modify or stop?","l|Justify your decision"], "Unit 4 · Market research; Unit 1 · Decision making"],
+  cfo: ["Market Size & Revenue Potential", "Turn market data into a revenue estimate.", ["n|Number of potential customers","n|Expected market share (%)","n|Average annual spend per customer ($)","l|Calculate potential annual revenue. State your assumptions"], "Unit 4 · Market research; Unit 3 · Revenue"],
+  cmo: ["Marketing Plan Outline", "Plan how you will reach the right customers.", ["l|Target market and segmentation (demographic, geographic, psychographic)","l|Marketing objectives and overall strategy","l|Primary vs. secondary research: which will you use and why?"], "Unit 4 · Marketing planning; Market research"],
+  ops: ["Meeting Demand", "Estimate what operations must deliver.", ["n|Estimated units (or customers) per week","l|What resources (people, equipment, space) are needed to meet this demand?"], "Unit 5 · Operations planning"],
+  fin: ["Primary Research Results", "Run a survey and report the results.", ["l|Describe your sampling method (random, quota, convenience, snowball) and its limitations","n|Number surveyed (at least 10)","n|Number who would buy","l|Summarize the results using numbers"], "Unit 4 · Market research"],
+  mkt: ["Market Research Design", "Design research that gives useful answers.", ["l|Write 6 survey questions, a mix of open and closed","l|Choose a sampling method and justify it","l|Outline one qualitative method (interview or focus group) and explain why it adds value"], "Unit 4 · Market research"]
 }},
-{ theme: "Brand & Organization", goal: "Build the identity and structure of the company.", t: {
-  ceo: ["Org Chart & Hiring Plan", "Design how the company is organized.", ["l|Describe your organization structure","l|Positions to hire in Year 1","l|Three core values / culture"]],
-  cfo: ["Budget Framework", "Set up the monthly budget categories.", ["l|Budget categories with monthly amounts","n|Total monthly budget ($)","l|Reasoning behind the amounts"]],
-  cmo: ["Brand Identity Guide", "Define the look and voice of the brand.", ["l|Colors and fonts, and why","l|Voice and tone","l|Logo description or sketch notes"]],
-  ops: ["Location & Facilities", "Decide where and how you will operate.", ["l|Where will we operate and why?","n|Monthly rent/utilities ($)","l|Equipment list"]],
-  fin: ["Startup Cost Worksheet", "List everything needed to open the doors.", ["l|Itemized startup costs","n|Total startup cost ($)"]],
-  mkt: ["Brand Assets", "Create the first pieces of the brand kit.", ["l|Social handle, logo concept and color palette","l|Write a sample social media post"]]
+{ theme: "The Marketing Mix (7 Ps)", goal: "Decide product, price, place, promotion, people, process and physical evidence.", t: {
+  ceo: ["Evaluate the Marketing Mix", "Check that the mix fits the objectives and brand.", ["l|Is our marketing mix consistent with our business objectives? Explain","l|Which of the 7 Ps is MOST important for our business? Justify"], "Unit 4 · Marketing mix"],
+  cfo: ["Pricing & Contribution", "Test the price against the costs.", ["n|Selling price ($)","n|Variable cost per unit ($)","n|Contribution per unit ($)","l|Evaluate the pricing strategy chosen (cost-plus, penetration, skimming, competitive, psychological)"], "Unit 4 · Price; Unit 3 · Costs and revenues"],
+  cmo: ["Price, Place & Promotion", "Make the key marketing mix decisions.", ["s|Pricing strategy","l|Justify the pricing strategy","l|Promotion: which promotion methods (advertising, sales promotion, PR, social media)? Justify","l|Place: which distribution channels? Justify"], "Unit 4 · Marketing mix"],
+  ops: ["Product, Process & Physical Evidence", "Design the parts of the mix that operations delivers.", ["l|Product design and where it sits in the product life cycle. Plan one extension strategy","l|Process: the steps a customer goes through","l|Physical evidence: premises, packaging, website"], "Unit 4 · Extended marketing mix (7 Ps)"],
+  fin: ["Marketing Budget", "Set what can be spent on promotion.", ["l|Marketing budget by promotion type","n|Total marketing budget ($)","l|Compare the budget with forecast revenue. Is it affordable?"], "Unit 4 · Promotion; Unit 3 · Costs"],
+  mkt: ["Product & People", "Define the product experience and write real marketing content.", ["l|Product features, branding and unique selling point (USP)","l|People: how will staff interact with customers?","l|Write sample ad copy or a social media post"], "Unit 4 · Product; People"]
 }},
-{ theme: "Funding the Business", goal: "Decide how much money is needed and where it comes from.", t: {
-  ceo: ["Funding Strategy", "Choose how to raise the money.", ["n|How much money do we need? ($)","l|Funding sources considered","l|Loan vs. investor: what do we give up?"]],
-  cfo: ["Funding Request & Use of Funds", "Write the ask and show where each dollar goes.", ["n|Amount requested ($)","l|Breakdown of use of funds","l|How will investors/lenders get repaid?"]],
-  cmo: ["Marketing Budget Proposal", "Request and justify a marketing budget.", ["n|Requested annual marketing budget ($)","l|Allocation by channel","l|Expected return on that spending"]],
-  ops: ["Operations Budget Request", "Request and justify an operations budget.", ["n|Requested annual operations budget ($)","l|Biggest line items","l|Ways to save money"]],
-  fin: ["Funding Comparison", "Compare ways to fund the business.", ["l|Compare a bank loan, an investor and crowdfunding","l|Total cost of each option","l|Your recommendation"]],
-  mkt: ["Channel Cost Research", "Find real prices for marketing channels.", ["l|Three marketing channels and what each costs","l|Which gives the best reach per dollar?"]]
+{ theme: "Operations: Methods & Location", goal: "Choose how and where the product will be made or delivered.", t: {
+  ceo: ["Operations Strategy Decision", "Make the big operations decisions.", ["l|Evaluate whether to produce in-house or outsource","l|Justify the choice of location in brief"], "Unit 5 · Operations methods; Location"],
+  cfo: ["Costs of Operations", "Work out fixed and variable costs and economies of scale.", ["l|List fixed and variable costs of operations","n|Total fixed costs per month ($)","n|Total variable cost per unit ($)","l|Explain how economies of scale might reduce our unit costs as we grow"], "Unit 3 · Costs and revenues; Unit 5 · Economies of scale"],
+  cmo: ["Operations & the Customer", "Link delivery to what customers see.", ["l|How do delivery speed and quality affect customer perception?","l|State the quality standards we promise customers"], "Unit 5 · Operations; Unit 4 · Marketing"],
+  ops: ["Production Method & Location", "Choose and justify how and where to produce.", ["l|Which production method suits us: job, batch, flow or mass customization? Justify","l|Location: compare two options using factors such as cost, proximity to market, labour, infrastructure. Justify your choice","l|Describe the production process steps and identify one possible bottleneck"], "Unit 5 · Production methods; Location"],
+  fin: ["Operations Cost Budget", "Itemize the cost of running operations.", ["l|Itemized monthly operations costs","n|Total monthly operations cost ($)"], "Unit 3 · Costs and revenues"],
+  mkt: ["Location & Market Access", "Link where we are to who we reach.", ["l|How does our location and distribution affect who can buy from us?","l|Where will customers buy: shop, online, both? Justify"], "Unit 4 · Place; Unit 5 · Location"]
 }},
-{ theme: "Pricing & Revenue", goal: "Choose a price that customers accept and that makes a profit.", t: {
-  ceo: ["Pricing Philosophy", "Decide the company's pricing approach.", ["s|Pricing strategy (premium, value, low-cost, etc.)","l|Why this strategy fits our brand","n|Price per unit ($)"]],
-  cfo: ["Pricing & Margin Analysis", "Show profit per unit at your price.", ["n|Selling price ($)","n|Unit cost ($)","n|Profit per unit ($)","l|Explain whether the margin is healthy"]],
-  cmo: ["Price & Perception", "Connect the price to the brand.", ["l|How does our price support our brand positioning?","l|Promotions or discounts plan"]],
-  ops: ["Capacity & Scaling", "Figure out how much you can produce.", ["n|Maximum units per month","l|How do costs change as we grow?"]],
-  fin: ["Break-Even Analysis", "Calculate how many units must be sold to cover costs.", ["n|Fixed costs per month ($)","n|Price per unit ($)","n|Variable cost per unit ($)","n|Break-even units per month","l|Show your work"]],
-  mkt: ["Price Testing", "Test price with real people.", ["l|Ask 10 people about price; summarize results","n|Recommended price ($)"]]
+{ theme: "People in the Business", goal: "Decide how the business is organized, led and motivated.", t: {
+  ceo: ["Structure, Leadership & Motivation", "Design how people work together and stay motivated.", ["l|Describe the organizational structure (hierarchical or flat). Include chain of command and span of control, and justify","l|Which leadership style (autocratic, democratic, paternalistic, laissez-faire) will you use? Justify","l|Apply one motivation theory (Maslow or Herzberg) to explain how you will motivate staff"], "Unit 2 · Organizational structure; Leadership; Motivation"],
+  cfo: ["Labour Costs & Incentives", "Plan what staff will cost.", ["l|Employees, roles and wages","n|Total monthly payroll ($)","l|Evaluate financial (pay, bonus) vs non-financial (job enrichment, recognition) motivation in terms of cost"], "Unit 2 · Motivation; Unit 3 · Costs"],
+  cmo: ["Marketing Team Plan", "Organize and motivate the marketing team.", ["l|Structure of the marketing team and who reports to whom","l|What will you delegate and why?","l|How will you motivate a creative team?"], "Unit 2 · Organizational structure; Leadership"],
+  ops: ["Staffing Plan", "Plan the people needed to run operations.", ["l|Staff needed for operations and any shift pattern","l|Training plan","l|Recruitment: internal or external? Justify"], "Unit 2 · Human resource management"],
+  fin: ["Payroll Schedule", "Build a staffing cost table.", ["l|Monthly wage table by role","n|Total monthly wages ($)","l|How do wages affect our break-even point?"], "Unit 2 · HRM; Unit 3 · Costs"],
+  mkt: ["Teamwork & Communication", "Plan how the team will communicate.", ["l|Apply Maslow or Herzberg to a marketing team member. What do they need?","l|Communication plan inside the company (meetings, tools)"], "Unit 2 · Motivation; Communication"]
 }},
-{ theme: "Marketing Strategy", goal: "Plan how customers will find out about us.", t: {
-  ceo: ["SMART Goals", "Set measurable company goals.", ["l|Three SMART goals (specific, measurable, achievable, relevant, time-bound)","l|How will each be measured?"]],
-  cfo: ["Marketing ROI Review", "Decide if the marketing plan is worth the money.", ["n|Expected sales from marketing ($)","n|Marketing cost ($)","l|Is it worth it? Explain"]],
-  cmo: ["Marketing Plan", "Lay out the full plan to reach customers.", ["l|Channels you will use and why","l|Launch timeline","l|How will you measure success?"]],
-  ops: ["Launch Fulfillment Plan", "Make sure you can handle launch demand.", ["l|Can we handle a big launch? What would we need?","l|Contingency plan if demand is higher than expected"]],
-  fin: ["Marketing Spend Tracker", "Schedule and track marketing spending.", ["l|Month-by-month marketing spend schedule","n|Total marketing spend ($)"]],
-  mkt: ["Campaign Creation", "Create a real piece of the campaign.", ["l|Campaign concept and ad copy","l|Two-week social media calendar"]]
+{ theme: "Sources of Finance & Costs", goal: "Decide how to fund the business and where it breaks even.", t: {
+  ceo: ["Choosing Finance", "Pick the best way to fund the business.", ["l|Evaluate internal vs external sources of finance for our business","l|Recommend a funding mix and justify"], "Unit 3 · Sources of finance"],
+  cfo: ["Funding Request", "Ask for the money and justify it.", ["n|Amount requested ($)","l|Outline possible sources (owner capital, bank loan, overdraft, crowdfunding, retained profit, venture capital)","l|Evaluate TWO options. Consider short-term vs long-term need"], "Unit 3 · Sources of finance"],
+  cmo: ["Marketing Budget Justification", "Justify the marketing spend.", ["n|Requested annual marketing budget ($)","l|Allocation by method","l|Expected sales return from the spending"], "Unit 4 · Promotion; Unit 3 · Budgeting"],
+  ops: ["Equipment Finance", "Decide how to pay for equipment.", ["l|Compare buying, leasing and borrowing for major equipment","l|Recommend one and justify"], "Unit 3 · Sources of finance"],
+  fin: ["Break-Even Analysis", "Calculate the break-even point and margin of safety.", ["n|Fixed costs per month ($)","n|Selling price per unit ($)","n|Variable cost per unit ($)","n|Break-even output (units per month)","n|Margin of safety (units), compared with expected sales","l|Show your work and explain what the result means"], "Unit 3 · Costs and revenues; Break-even"],
+  mkt: ["Costs & Revenue of Marketing", "Estimate what marketing costs and earns.", ["l|List marketing costs as fixed or variable","l|Estimate revenue streams"], "Unit 3 · Costs and revenues"]
 }},
-{ theme: "Operations & People", goal: "Plan the team, suppliers and day-to-day running of the company.", t: {
-  ceo: ["Leadership & Team Plan", "Explain how you will lead the team.", ["l|How will you communicate and lead?","l|Meeting schedule","l|How will conflicts be resolved?"]],
-  cfo: ["Payroll Plan", "Plan what employees will cost.", ["l|Employees, roles and wages","n|Total monthly payroll ($)"]],
-  cmo: ["Customer Experience Journey", "Map the customer from first awareness to loyalty.", ["l|Stages from awareness to loyal customer","l|Ideas to keep customers coming back"]],
-  ops: ["Supply Chain & Vendors", "Choose suppliers and plan for problems.", ["l|Suppliers and why you chose them","l|Backup supplier","l|Lead times and ordering schedule"]],
-  fin: ["Payroll & Expense Schedule", "Build a monthly expense schedule.", ["l|Monthly expense table","n|Total monthly expenses ($)"]],
-  mkt: ["Customer Feedback Plan", "Plan how you will listen to customers.", ["l|How will we collect feedback?","l|Write 5 survey questions"]]
+{ theme: "Final Accounts & Ratios", goal: "Measure how well the business performs financially.", t: {
+  ceo: ["Interpret Financial Performance", "Read the numbers and decide what to do.", ["l|Review the key financial results","l|Evaluate profitability and liquidity","l|Recommend improvements and justify"], "Unit 3 · Ratio analysis"],
+  cfo: ["Ratio Analysis", "Calculate and evaluate key ratios.", ["n|Gross profit margin (%)","n|Net profit margin (%)","n|ROCE (%)","n|Current ratio","n|Acid test (quick) ratio","l|Evaluate profitability and liquidity using these ratios. Suggest how to improve one"], "Unit 3 · Profitability and liquidity ratios"],
+  cmo: ["Marketing Impact on Profit", "Link marketing to the profit figures.", ["l|How could marketing raise our gross profit margin?","l|How do marketing expenses affect net profit margin?"], "Unit 3 · Ratio analysis; Unit 4 · Marketing"],
+  ops: ["Cost Reduction & Profit", "Show how operations improve profit.", ["l|Where can operations cut costs without harming quality?","n|Estimated yearly savings ($)","l|Explain the effect on gross profit margin"], "Unit 3 · Costs; Unit 5 · Operations"],
+  fin: ["Income Statement & Balance Sheet", "Prepare simple final accounts.", ["n|Revenue ($)","n|Cost of sales ($)","n|Gross profit ($)","n|Expenses ($)","n|Net profit ($)","l|Statement of financial position: list non-current assets, current assets, current liabilities, non-current liabilities and equity, with amounts and totals"], "Unit 3 · Final accounts"],
+  mkt: ["Sales & Revenue Data", "Provide the sales numbers the accounts need.", ["l|Projected revenue by month","n|Total projected revenue ($)","l|Assumptions"], "Unit 3 · Revenue"]
 }},
-{ theme: "Financial Projections", goal: "Put numbers on the first year.", t: {
-  ceo: ["Financial Review", "Decide if the numbers make the business viable.", ["l|What do the financial numbers say about viability?","l|What should we adjust?"]],
-  cfo: ["12-Month Projection", "Project the first year.", ["n|Projected year revenue ($)","n|Projected year expenses ($)","n|Projected net profit ($)","l|Key assumptions"]],
-  cmo: ["Sales Forecast Support", "Estimate how marketing turns into sales.", ["l|Projected customers per month by channel","l|Assumptions behind the forecast"]],
-  ops: ["Cost Efficiency Review", "Find savings.", ["l|Where can we reduce costs?","n|Estimated yearly savings ($)"]],
-  fin: ["Income Statement", "Build a simple income statement.", ["n|Revenue ($)","n|Cost of goods sold ($)","n|Operating expenses ($)","n|Net income ($)"]],
-  mkt: ["Sales Funnel", "Show how people move from aware to buyer.", ["l|Numbers at awareness, interest and purchase stages","n|Overall conversion rate (%)"]]
+{ theme: "Cash Flow & Investment Appraisal", goal: "Make sure the business never runs out of cash and invests wisely.", t: {
+  ceo: ["Liquidity & Investment Decision", "Decide on a major investment.", ["l|Explain why cash flow matters for the survival of a start-up","l|Should we make a major investment? Use payback and ARR results to justify your decision"], "Unit 3 · Cash flow; Investment appraisal"],
+  cfo: ["Cash Flow Forecast", "Forecast the first six months.", ["l|Six-month cash flow forecast: opening balance, cash inflows, cash outflows, net cash flow, closing balance","n|Lowest closing balance ($)","l|Evaluate two strategies to improve cash flow"], "Unit 3 · Cash flow forecasts"],
+  cmo: ["Campaign Timing & Cash Flow", "Show how marketing affects cash.", ["l|How would the timing of our launch campaign affect cash flow?","l|What credit terms will we offer customers and what is the effect on cash?"], "Unit 3 · Cash flow; Unit 4 · Promotion"],
+  ops: ["Investment Data", "Provide the numbers for an investment.", ["n|Cost of the investment ($)","l|Expected extra yearly returns","l|Which of two investments do you prefer? Justify"], "Unit 3 · Investment appraisal; Unit 5 · Operations"],
+  fin: ["Payback & ARR", "Appraise one investment.", ["n|Initial investment ($)","l|Annual net cash flows for 5 years","n|Payback period (years)","n|Average rate of return (%)","l|Show your work and make a recommendation"], "Unit 3 · Investment appraisal"],
+  mkt: ["Return on Marketing Investment", "Judge whether a campaign pays back.", ["n|Campaign cost ($)","n|Extra revenue generated ($)","l|Calculate the payback and evaluate"], "Unit 3 · Investment appraisal; Unit 4 · Marketing"]
 }},
-{ theme: "Risk & Ethics", goal: "Plan for what can go wrong and do the right thing.", t: {
-  ceo: ["Risk Assessment", "Identify and plan for the biggest risks.", ["l|Top 5 risks with likelihood and impact","l|How will you reduce each risk?"]],
-  cfo: ["Financial Risk & Contingency", "Test the plan under bad conditions.", ["l|What happens if revenue is 30% lower than expected?","n|Size of contingency fund ($)"]],
-  cmo: ["Ethical Marketing & Reputation", "Commit to honest marketing.", ["l|Our commitments to honest advertising","l|Plan if our reputation is damaged"]],
-  ops: ["Operational Risks & Sustainability", "Prepare for disruptions and responsible practices.", ["l|Operational risks (supply, safety, quality)","l|Environmental and social responsibility actions"]],
-  fin: ["Sensitivity Analysis", "Compare best, expected and worst case.", ["l|Describe best, expected and worst case assumptions","n|Profit in best case ($)","n|Profit in expected case ($)","n|Profit in worst case ($)"]],
-  mkt: ["Social Responsibility Campaign", "Design a campaign that does good.", ["l|Campaign idea","l|How does it connect to our brand?"]]
+{ theme: "Growth, E-commerce, Ethics & Sustainability", goal: "Plan how the business grows responsibly.", t: {
+  ceo: ["Growth Strategy & Responsibility", "Decide how to grow and what values guide you.", ["l|Compare internal (organic) and external growth (merger, takeover, franchising)","l|Evaluate one growth strategy for our business","l|State TWO ethical or sustainability commitments (CSR) and explain how they affect decisions"], "Unit 1 · Growth and evolution; Concepts: Ethics, Sustainability"],
+  cfo: ["Ethical Finance & Funding Growth", "Handle money honestly while growing.", ["l|Outline ethical issues in finance (honest reporting, tax, fraud)","l|How would you fund growth? Evaluate"], "Unit 3 · Finance; Concept: Ethics"],
+  cmo: ["E-commerce & Digital Marketing", "Plan the online side of the business.", ["l|Evaluate selling online (advantages and disadvantages)","l|Social media plan","l|Ethical marketing commitments (honest advertising, data privacy)"], "Unit 4 · E-commerce; Concept: Ethics"],
+  ops: ["Sustainable Operations", "Plan environmentally responsible operations.", ["l|Environmental impact of our operations","l|Outline THREE sustainable practices","l|Evaluate their cost vs. benefit"], "Unit 5 · Operations; Concept: Sustainability"],
+  fin: ["Cost of Sustainability", "Put numbers on sustainable choices.", ["n|Extra cost of a sustainable option ($)","n|Expected savings or extra revenue ($)","l|Calculate the payback and evaluate"], "Unit 3 · Investment appraisal; Concept: Sustainability"],
+  mkt: ["Digital Campaign & Ethics", "Create a digital campaign that is honest.", ["l|Two-week social media calendar","l|Ethical issues in advertising and how we avoid them"], "Unit 4 · E-commerce; Concept: Ethics"]
 }},
-{ theme: "Pitch Preparation", goal: "Pull everything together for the final presentation.", t: {
-  ceo: ["Pitch Script", "Write the opening, middle and close of the company pitch.", ["l|Opening hook","l|Key points you will cover","l|Call to action"]],
-  cfo: ["Investor Financial Slide", "Prepare the financial slide.", ["l|Key numbers and the chart/visual you will show","l|The ask: how much and what for"]],
-  cmo: ["Brand & Marketing Slide", "Prepare the marketing slide content.", ["l|Slide content: brand, target market, campaign","l|Visuals you will use"]],
-  ops: ["Operations Slide & Demo Plan", "Prepare the operations slide or demo.", ["l|Slide content: process, location, suppliers","l|Demo or visual you will show"]],
-  fin: ["Financial Appendix", "Collect your supporting numbers.", ["l|List all tables and calculations you will include","l|Explain each in one sentence"]],
-  mkt: ["Creative Assets", "Finalize creative pieces for the presentation.", ["l|Describe the logo, ads or posts you will present","l|How each supports the pitch"]]
+{ theme: "Pitch Preparation", goal: "Pull everything together into a recommendation.", t: {
+  ceo: ["Pitch Script & Recommendation", "Write the company pitch and recommend a course of action.", ["l|Opening hook","l|Key points you will cover","l|Make a clear recommendation and justify it using evidence from other roles","l|Call to action"], "Unit 1 · Business plan; All units"],
+  cfo: ["Investor Financial Slide", "Prepare the financial case.", ["l|Key numbers and the chart or table you will show","l|The ask: how much and what for","l|Evaluate the financial risks"], "Unit 3 · All finance topics"],
+  cmo: ["Marketing Slide", "Prepare the marketing case.", ["l|Slide content: target market, marketing mix, campaign","l|Visuals you will use"], "Unit 4 · Marketing planning; Mix"],
+  ops: ["Operations Slide & Demo Plan", "Prepare the operations case.", ["l|Slide content: method, location, process","l|Demo or visual you will show"], "Unit 5 · Operations"],
+  fin: ["Financial Appendix", "Collect the supporting numbers.", ["l|List all tables and calculations you will include","l|Explain each in one sentence"], "Unit 3 · All finance topics"],
+  mkt: ["Creative Assets", "Finalize creative pieces for the presentation.", ["l|Describe the logo, ads or posts you will present","l|How does each support the pitch?"], "Unit 4 · Marketing mix"]
 }},
-{ theme: "Final Presentation & Reflection", goal: "Present the company and reflect on your own work.", t: {
-  ceo: ["Final Presentation & Reflection: CEO", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]],
-  cfo: ["Final Presentation & Reflection: CFO", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]],
-  cmo: ["Final Presentation & Reflection: CMO", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]],
-  ops: ["Final Presentation & Reflection: Operations", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]],
-  fin: ["Final Presentation & Reflection: Finance", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]],
-  mkt: ["Final Presentation & Reflection: Marketing", "Summarize your presentation section and reflect.", ["l|Summary of what I presented","l|What I am most proud of","l|Biggest challenge and what I learned","l|What I would do differently"]]
+{ theme: "Final Presentation & Reflection", goal: "Present the company and evaluate your own work.", t: {
+  ceo: finalTask("CEO"), cfo: finalTask("CFO"), cmo: finalTask("CMO"),
+  ops: finalTask("Operations"), fin: finalTask("Finance"), mkt: finalTask("Marketing")
 }}
 ];
 
@@ -124,3 +126,6 @@ const COMPANY_FIELDS = [
   ["problem","l","What problem do we solve?"],
   ["mission","l","Mission statement"]
 ];
+
+/* Show the IB unit tag inside each task's instructions (so existing pages display it). */
+WEEKS.forEach(w => Object.values(w.t).forEach(t => { if (t[3]) t[1] = t[1] + " [IB: " + t[3] + "]"; }));
