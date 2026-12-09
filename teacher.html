@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teacher Dashboard</title>
+<style>
+:root{--navy:#14284b;--teal:#0e8a82;--teal-d:#0a6b65;--bg:#f4f6fa;--card:#fff;--line:#dde3ee;--mut:#5b6678;--ok:#1d8a4f;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1c2433}
+header{background:var(--navy);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+header h1{font-size:18px;margin:0;flex:1;min-width:200px}
+header .who{font-size:14px;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#cfd8ea;border:0;padding:8px 14px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.1)}
+nav button.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:24px;color:var(--navy)}
+h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:15px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:10px 12px;border:1px solid #c4ccdb;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+button.btn{background:var(--teal);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+button.btn:hover{background:var(--teal-d)}
+button.btn.sec{background:#fff;color:var(--navy);border:1px solid #c4ccdb}
+button.btn.sec:hover{background:#eef2f8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.week{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.week:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.week.locked{opacity:.55;cursor:not-allowed}
+.week b{display:block;color:var(--navy)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:6px}
+.chip.done{background:#dff4e8;color:var(--ok)}
+.chip.prog{background:#fdf0d5;color:var(--warn)}
+.chip.todo{background:#e8ecf4;color:var(--mut)}
+.chip.lock{background:#eee;color:#888}
+.bar{height:12px;background:#e3e8f1;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.role{border:2px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit}
+.role.on{border-color:var(--teal);background:#e8f6f5}
+.role b{display:block;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+.ok{color:var(--ok);font-weight:700}
+.qa h4{margin:14px 0 2px;font-size:14px;color:var(--mut);font-weight:600}
+.qa p{margin:0;white-space:pre-wrap}
+.pf-week{border-top:2px solid var(--line);margin-top:22px;padding-top:12px}
+.cover{text-align:center;padding:60px 20px}
+.cover h1{font-size:38px;color:var(--navy);margin:0}
+.hide{display:none!important}
+@media print{
+  header,.noprint{display:none!important}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .card{border:0;padding:0}
+  .pf-week{page-break-before:always;border-top:0}
+  .cover{page-break-after:always;padding-top:200px}
+}
+</style>
+</head><body>
+<header class="noprint"><h1>🍎 Teacher Dashboard</h1><a href="./" style="color:#cfd8ea;font-size:14px">Student page →</a></header>
+<main id="app"></main>
+<script src="tasks.js"></script>
+<script>
+let teacherData = [], teacherView = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse = f => { const [t, ...r] = f.split("|"); return { ty: t, l: r.join("|") }; };
+function weekState(w, data) {
+  if (data.done[w]) return "done";
+  const n = WEEKS[w-1].t[data.student.role][2].length;
+  for (let i = 0; i < n; i++) if ((data.ans[w + "." + i] || "").trim()) return "prog";
+  return "todo";
+}
+const doneCount = data => Object.keys(data.done).filter(k => data.done[k]).length;
+function portfolioBody(data) {
+  const r = data.student.role, c = data.company || {};
+  let h = `<div class="cover"><h1>${esc(c.name || "Our Company")}</h1><p class="mut" style="font-size:20px">${esc(c.tagline || "")}</p>
+  <p style="font-size:22px;margin-top:40px"><b>${esc(data.student.name)}</b><br>${ROLES[r].title}</p><p class="mut">Business Simulation Portfolio</p></div>`;
+  const co = COMPANY_FIELDS.filter(([k]) => (c[k]||"").trim());
+  if (co.length) h += `<div class="pf-week"><h2>Company Overview</h2><div class="qa">${co.map(([k,t,l]) => `<h4>${l}</h4><p>${esc(c[k])}</p>`).join("")}</div></div>`;
+  WEEKS.forEach((w,i) => {
+    const n = i+1; if (!data.done[n]) return;
+    const t = w.t[r];
+    h += `<div class="pf-week"><div class="mut">Week ${n} · ${w.theme}</div><h2>${esc(t[0])}</h2><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4><p>${esc(data.ans[n+"."+j]||"—")}</p>`).join("")}</div></div>`;
+  });
+  if (!doneCount(data)) h += `<p class="mut">No completed tasks yet. Mark tasks complete to add them here.</p>`;
+  return h;
+}
+
+/* ---------- teacher ---------- */
+function teacherHTML() {
+  if (teacherView !== null) {
+    const d = teacherData[teacherView];
+    return `<div class="card noprint"><button class="btn sec" onclick="teacherView=null;render()">← Class overview</button> <button class="btn" onclick="window.print()">Print this portfolio</button></div><div class="card">${portfolioBody(d)}</div>`;
+  }
+  const rows = teacherData.map((d,i) => {
+    const cells = WEEKS.map((w,j) => d.done[j+1] ? '<td class="ok">✓</td>' : `<td>${weekState(j+1,d)==="prog"?"…":""}</td>`).join("");
+    return `<tr><td><a href="#" onclick="teacherView=${i};render();return false">${esc(d.student.name)}</a></td><td>${ROLES[d.student.role].name}</td>${cells}<td><b>${doneCount(d)}/${WEEKS.length}</b></td></tr>`;
+  }).join("");
+  return `<div class="card"><h2>Teacher Dashboard</h2>
+  <p class="mut">Students download their work from <b>Settings → Download my work</b> and send you the files (email, Google Classroom, shared folder). Load them all here to see who is where. Nothing is uploaded anywhere; files are read only in this browser.</p>
+  <div class="row"><label class="btn" style="margin:0">Load student files<input type="file" accept=".json" multiple class="hide" onchange="loadTeacher(this)"></label>
+  ${teacherData.length?`<button class="btn sec" onclick="csv()">Download summary (CSV)</button>`:""}</div></div>
+  ${teacherData.length ? `<div class="card" style="overflow-x:auto"><table><tr><th>Student</th><th>Role</th>${WEEKS.map((w,i)=>`<th title="${esc(w.theme)}">W${i+1}</th>`).join("")}<th>Total</th></tr>${rows}</table>
+  <p class="mut">✓ = marked complete · … = started · click a name to read their portfolio</p></div>` : ""}`;
+}
+async function loadTeacher(inp) {
+  teacherData = [];
+  for (const f of inp.files) { try { const d = JSON.parse(await f.text()); if (d.student) teacherData.push(d); } catch {} }
+  teacherData.sort((a,b) => a.student.role.localeCompare(b.student.role) || a.student.name.localeCompare(b.student.name));
+  render();
+}
+function csv() {
+  const head = ["Name","Role",...WEEKS.map((w,i)=>"Week "+(i+1)),"Total"];
+  const rows = teacherData.map(d => [d.student.name, ROLES[d.student.role].name, ...WEEKS.map((w,i)=>d.done[i+1]?"Complete":""), doneCount(d)]);
+  const text = [head,...rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type:"text/csv"})); a.download = "class-progress.csv"; a.click();
+}
+
+
+function render() { $("#app").innerHTML = teacherHTML(); }
+render();
+</script></body></html>

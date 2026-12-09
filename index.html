@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Teacher Dashboard</title>
+<title>Business Simulation</title>
 <style>
 :root{--navy:#14284b;--teal:#0e8a82;--teal-d:#0a6b65;--bg:#f4f6fa;--card:#fff;--line:#dde3ee;--mut:#5b6678;--ok:#1d8a4f;--warn:#b7791f}
 *{box-sizing:border-box}
@@ -13,117 +13,179 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:transparent;color:#cfd8ea;border:0;padding:8px 14px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
 nav button:hover{background:rgba(255,255,255,.1)}
 nav button.on{background:var(--teal);color:#fff}
-main{max-width:980px;margin:0 auto;padding:24px}
+main{max-width:980px;margin:0 auto;padding:24px 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
 h2{margin:0 0 4px;font-size:24px;color:var(--navy)}
 h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
 .mut{color:var(--mut);font-size:14px}
 label{display:block;font-weight:600;margin:14px 0 4px;font-size:15px}
-input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:10px 12px;border:1px solid #c4ccdb;border-radius:8px;font:inherit;background:#fff}
+input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1px solid #c4ccdb;border-radius:8px;font:inherit;background:#fff}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-button.btn{background:var(--teal);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
-button.btn:hover{background:var(--teal-d)}
-button.btn.sec{background:#fff;color:var(--navy);border:1px solid #c4ccdb}
-button.btn.sec:hover{background:#eef2f8}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--teal-d)}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid #c4ccdb}
+.btn.sec:hover{background:#eef2f8}
+.btn.danger{background:#fff;color:#b42318;border:1px solid #f0b8b2}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .week{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .week:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.week.locked{opacity:.55;cursor:not-allowed}
 .week b{display:block;color:var(--navy)}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:6px}
 .chip.done{background:#dff4e8;color:var(--ok)}
 .chip.prog{background:#fdf0d5;color:var(--warn)}
 .chip.todo{background:#e8ecf4;color:var(--mut)}
-.chip.lock{background:#eee;color:#888}
-.bar{height:12px;background:#e3e8f1;border-radius:99px;overflow:hidden}
+.bar{height:12px;background:#e3e8f1;border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .bar i{display:block;height:100%;background:var(--teal)}
 .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.role{border:2px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit}
+.role{border:2px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
 .role.on{border-color:var(--teal);background:#e8f6f5}
 .role b{display:block;color:var(--navy)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
-th:first-child,td:first-child{text-align:left}
-.ok{color:var(--ok);font-weight:700}
 .qa h4{margin:14px 0 2px;font-size:14px;color:var(--mut);font-weight:600}
 .qa p{margin:0;white-space:pre-wrap}
 .pf-week{border-top:2px solid var(--line);margin-top:22px;padding-top:12px}
 .cover{text-align:center;padding:60px 20px}
 .cover h1{font-size:38px;color:var(--navy);margin:0}
+.saved{font-size:13px;color:var(--ok);min-height:20px}
 .hide{display:none!important}
 @media print{
-  header,.noprint{display:none!important}
-  body{background:#fff}
-  main{max-width:none;padding:0}
-  .card{border:0;padding:0}
-  .pf-week{page-break-before:always;border-top:0}
-  .cover{page-break-after:always;padding-top:200px}
+header,.noprint{display:none!important}
+body{background:#fff}
+main{max-width:none;padding:0}
+.card{border:0;padding:0}
+.pf-week{page-break-before:always;border-top:0}
+.cover{page-break-after:always;padding-top:200px}
 }
 </style>
 </head><body>
-<header class="noprint"><h1>🍎 Teacher Dashboard</h1></header>
+<header class="noprint"><h1>📈 Business Simulation</h1><span class="who" id="who"></span><nav id="nav"></nav></header>
 <main id="app"></main>
 <script src="tasks.js"></script>
 <script>
-let teacherData = [], teacherView = null;
+const KEY = "bizsim-student-v1";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse = f => { const [t, ...r] = f.split("|"); return { ty: t, l: r.join("|") }; };
-function weekState(w, data) {
+
+function blank() { return { version: 1, student: null, company: {}, ans: {}, done: {}, saved: null }; }
+let data = blank(), view = "home", pick = { name: "", role: "" }, mem = false;
+try { const s = localStorage.getItem(KEY); if (s) data = Object.assign(blank(), JSON.parse(s)); } catch { mem = true; }
+let tmr;
+function save() {
+  data.saved = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { mem = true; }
+  const el = $("#saved"); if (el) { el.textContent = mem ? "⚠ This browser can't save — download your work before closing." : "✓ Saved on this device"; clearTimeout(tmr); tmr = setTimeout(() => { if (!mem) el.textContent = ""; }, 1800); }
+}
+
+function weekState(w) {
   if (data.done[w]) return "done";
   const n = WEEKS[w-1].t[data.student.role][2].length;
   for (let i = 0; i < n; i++) if ((data.ans[w + "." + i] || "").trim()) return "prog";
   return "todo";
 }
-const doneCount = data => Object.keys(data.done).filter(k => data.done[k]).length;
-function portfolioBody(data) {
+const doneCount = () => Object.keys(data.done).filter(k => data.done[k]).length;
+const CHIP = { done: ["done","Complete"], prog: ["prog","In progress"], todo: ["todo","Not started"] };
+
+/* ---------- views ---------- */
+function setupHTML() {
+  return `<div class="card"><h2>Welcome!</h2><p class="mut">Set up your profile to start the 12-week business simulation. Your work saves in this browser; use <b>Settings → Download my work</b> to hand it in.</p>
+  <label for="nm">Your full name</label><input type="text" id="nm" value="${esc(pick.name)}" oninput="pick.name=this.value">
+  <label>Choose your role</label>
+  <div class="roles">${Object.entries(ROLES).map(([k,r]) => `<button class="role ${pick.role===k?"on":""}" onclick="pick.role='${k}';render()"><b>${r.title}</b><span class="mut">${r.reports}</span></button>`).join("")}</div>
+  <div class="row" style="margin-top:18px"><button class="btn" onclick="start()">Start</button>
+  <label class="btn sec" style="margin:0">I already have a saved file<input type="file" accept=".json" class="hide" onchange="importFile(this)"></label></div>
+  <p id="err" style="color:#b42318"></p></div>`;
+}
+function start() {
+  if (!pick.name.trim()) return $("#err").textContent = "Please enter your name.";
+  if (!pick.role) return $("#err").textContent = "Please choose a role.";
+  data.student = { name: pick.name.trim(), role: pick.role }; save(); view = "home"; render();
+}
+function homeHTML() {
+  const r = data.student.role, d = doneCount(), pct = Math.round(d / WEEKS.length * 100);
+  return `<div class="card"><h2>Hi, ${esc(data.student.name.split(" ")[0])}</h2><p class="mut">${ROLES[r].title} · ${ROLES[r].reports}</p>
+  <div class="bar"><i style="width:${pct}%"></i></div><p class="mut">${d} of ${WEEKS.length} weeks complete</p>
+  ${!(data.company.name||"").trim() ? `<p>👉 Start by filling in your <a href="#" onclick="go('company');return false">Company profile</a>.</p>` : ""}</div>
+  <div class="grid">${WEEKS.map((w,i) => { const s = weekState(i+1), t = w.t[r]; return `<button class="week" onclick="go(${i+1})"><span class="mut">Week ${i+1} · ${esc(w.theme)}</span><b>${esc(t[0])}</b><span class="chip ${CHIP[s][0]}">${CHIP[s][1]}</span></button>`; }).join("")}</div>`;
+}
+function fieldHTML(f, id, val) {
+  if (f.ty === "l") return `<textarea id="${id}" oninput="setAns(this)">${esc(val)}</textarea>`;
+  return `<input type="${f.ty==="n"?"number":"text"}" ${f.ty==="n"?'step="any"':""} id="${id}" value="${esc(val)}" oninput="setAns(this)">`;
+}
+function weekHTML(n) {
+  const w = WEEKS[n-1], t = w.t[data.student.role], done = !!data.done[n];
+  return `<div class="card noprint"><div class="row" style="justify-content:space-between"><button class="btn sec" onclick="go('home')">← All weeks</button><span class="mut">Week ${n} of ${WEEKS.length}</span></div></div>
+  <div class="card"><div class="mut">Week ${n} · ${esc(w.theme)} — ${esc(w.goal)}</div><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p>
+  ${t[2].map(parse).map((f,j) => `<label for="a${n}_${j}">${esc(f.l)}</label>${fieldHTML(f, `a${n}_${j}`, data.ans[n+"."+j] || "")}`).join("")}
+  <div id="saved" class="saved" style="margin-top:10px"></div>
+  <div class="row" style="margin-top:8px">
+  ${done ? `<span class="chip done" style="margin:0 8px 0 0">✓ Marked complete</span><button class="btn sec" onclick="mark(${n},false)">Reopen</button>` : `<button class="btn" onclick="mark(${n},true)">Mark complete</button>`}
+  ${n > 1 ? `<button class="btn sec" onclick="go(${n-1})">← Week ${n-1}</button>` : ""}
+  ${n < WEEKS.length ? `<button class="btn sec" onclick="go(${n+1})">Week ${n+1} →</button>` : ""}</div></div>`;
+}
+function setAns(el) { const [w, j] = el.id.slice(1).split("_"); data.ans[w+"."+j] = el.value; save(); }
+function mark(n, v) {
+  if (v) { const t = WEEKS[n-1].t[data.student.role][2]; const empty = t.filter((f,j) => !(data.ans[n+"."+j]||"").trim()).length;
+    if (empty) { const el = $("#saved"); el.style.color = "#b42318"; el.textContent = `Answer all ${t.length} questions before marking complete (${empty} left).`; setTimeout(()=>{el.style.color="";},2500); return; } }
+  data.done[n] = v; save(); render();
+}
+function companyHTML() {
+  return `<div class="card"><h2>Company profile</h2><p class="mut">Your class company. Agree on these with your team so everyone's portfolio matches.</p>
+  ${COMPANY_FIELDS.map(([k,t,l]) => `<label for="c_${k}">${esc(l)}</label>${t==="l" ? `<textarea id="c_${k}" oninput="setCo(this)">${esc(data.company[k]||"")}</textarea>` : `<input type="text" id="c_${k}" value="${esc(data.company[k]||"")}" oninput="setCo(this)">`}`).join("")}
+  <div id="saved" class="saved" style="margin-top:10px"></div></div>`;
+}
+function setCo(el) { data.company[el.id.slice(2)] = el.value; save(); }
+function portfolioHTML() {
   const r = data.student.role, c = data.company || {};
-  let h = `<div class="cover"><h1>${esc(c.name || "Our Company")}</h1><p class="mut" style="font-size:20px">${esc(c.tagline || "")}</p>
+  let h = `<div class="card noprint"><div class="row"><button class="btn" onclick="window.print()">Print / save as PDF</button><span class="mut">Only weeks marked complete appear here.</span></div></div><div class="card">
+  <div class="cover"><h1>${esc(c.name || "Our Company")}</h1><p class="mut" style="font-size:20px">${esc(c.tagline || "")}</p>
   <p style="font-size:22px;margin-top:40px"><b>${esc(data.student.name)}</b><br>${ROLES[r].title}</p><p class="mut">Business Simulation Portfolio</p></div>`;
   const co = COMPANY_FIELDS.filter(([k]) => (c[k]||"").trim());
-  if (co.length) h += `<div class="pf-week"><h2>Company Overview</h2><div class="qa">${co.map(([k,t,l]) => `<h4>${l}</h4><p>${esc(c[k])}</p>`).join("")}</div></div>`;
-  WEEKS.forEach((w,i) => {
-    const n = i+1; if (!data.done[n]) return;
-    const t = w.t[r];
-    h += `<div class="pf-week"><div class="mut">Week ${n} · ${w.theme}</div><h2>${esc(t[0])}</h2><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4><p>${esc(data.ans[n+"."+j]||"—")}</p>`).join("")}</div></div>`;
-  });
-  if (!doneCount(data)) h += `<p class="mut">No completed tasks yet. Mark tasks complete to add them here.</p>`;
-  return h;
+  if (co.length) h += `<div class="pf-week"><h2>Company Overview</h2><div class="qa">${co.map(([k,t,l]) => `<h4>${esc(l)}</h4><p>${esc(c[k])}</p>`).join("")}</div></div>`;
+  WEEKS.forEach((w,i) => { const n = i+1; if (!data.done[n]) return; const t = w.t[r];
+    h += `<div class="pf-week"><div class="mut">Week ${n} · ${esc(w.theme)}</div><h2>${esc(t[0])}</h2><div class="qa">${t[2].map(parse).map((f,j)=>`<h4>${esc(f.l)}</h4><p>${esc(data.ans[n+"."+j]||"—")}</p>`).join("")}</div></div>`; });
+  if (!doneCount()) h += `<p class="mut">No completed weeks yet. Mark tasks complete to add them here.</p>`;
+  return h + "</div>";
+}
+function settingsHTML() {
+  return `<div class="card"><h2>Download my work</h2><p class="mut">Download your file and send it to your teacher (email, Google Classroom or shared folder). It's also your backup — keep a copy.</p>
+  <button class="btn" onclick="download()">Download my work</button>${data.saved ? `<p class="mut">Last saved ${new Date(data.saved).toLocaleString()}</p>` : ""}</div>
+  <div class="card"><h2>Load saved work</h2><p class="mut">Switching computers? Load the file you downloaded earlier. This replaces what's on this device.</p>
+  <label class="btn sec" style="margin:0">Choose file<input type="file" accept=".json" class="hide" onchange="importFile(this)"></label><p id="err" style="color:#b42318"></p></div>
+  <div class="card"><h2>Profile</h2><label for="nm">Name</label><input type="text" id="nm" value="${esc(data.student.name)}" onchange="data.student.name=this.value.trim()||data.student.name;save();render()">
+  <label for="rl">Role</label><select id="rl" onchange="if(confirmRole(this))render()">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${k===data.student.role?"selected":""}>${r.title}</option>`).join("")}</select>
+  <p class="mut">Changing role shows a different set of tasks. Answers are stored by week, so check with your teacher first.</p>
+  <button class="btn danger" style="margin-top:10px" onclick="resetAll()">Erase everything on this device</button><span id="rs" class="mut"></span></div>`;
+}
+function confirmRole(sel) { data.student.role = sel.value; save(); return true; }
+let resetArmed = false;
+function resetAll() {
+  if (!resetArmed) { resetArmed = true; $("#rs").textContent = " Click again to erase (download first!)"; return; }
+  data = blank(); pick = { name: "", role: "" }; resetArmed = false; try { localStorage.removeItem(KEY); } catch {} render();
+}
+function download() {
+  const name = (data.student.name + "-" + ROLES[data.student.role].name).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+  a.download = name + ".json"; document.body.appendChild(a); a.click(); a.remove();
+}
+async function importFile(inp) {
+  const f = inp.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.student || !ROLES[d.student.role]) throw 0;
+    data = Object.assign(blank(), d); save(); view = "home"; render();
+  } catch { const e = $("#err"); if (e) e.textContent = "That file couldn't be read. Choose the .json file you downloaded from this site."; }
 }
 
-/* ---------- teacher ---------- */
-function teacherHTML() {
-  if (teacherView !== null) {
-    const d = teacherData[teacherView];
-    return `<div class="card noprint"><button class="btn sec" onclick="teacherView=null;render()">← Class overview</button> <button class="btn" onclick="window.print()">Print this portfolio</button></div><div class="card">${portfolioBody(d)}</div>`;
-  }
-  const rows = teacherData.map((d,i) => {
-    const cells = WEEKS.map((w,j) => d.done[j+1] ? '<td class="ok">✓</td>' : `<td>${weekState(j+1,d)==="prog"?"…":""}</td>`).join("");
-    return `<tr><td><a href="#" onclick="teacherView=${i};render();return false">${esc(d.student.name)}</a></td><td>${ROLES[d.student.role].name}</td>${cells}<td><b>${doneCount(d)}/${WEEKS.length}</b></td></tr>`;
-  }).join("");
-  return `<div class="card"><h2>Teacher Dashboard</h2>
-  <p class="mut">Students download their work from <b>Settings → Download my work</b> and send you the files (email, Google Classroom, shared folder). Load them all here to see who is where. Nothing is uploaded anywhere; files are read only in this browser.</p>
-  <div class="row"><label class="btn" style="margin:0">Load student files<input type="file" accept=".json" multiple class="hide" onchange="loadTeacher(this)"></label>
-  ${teacherData.length?`<button class="btn sec" onclick="csv()">Download summary (CSV)</button>`:""}</div></div>
-  ${teacherData.length ? `<div class="card" style="overflow-x:auto"><table><tr><th>Student</th><th>Role</th>${WEEKS.map((w,i)=>`<th title="${esc(w.theme)}">W${i+1}</th>`).join("")}<th>Total</th></tr>${rows}</table>
-  <p class="mut">✓ = marked complete · … = started · click a name to read their portfolio</p></div>` : ""}`;
+/* ---------- shell ---------- */
+function go(v) { view = v; render(); window.scrollTo(0, 0); }
+function render() {
+  const nav = $("#nav"), who = $("#who");
+  if (!data.student) { nav.innerHTML = ""; who.textContent = ""; $("#app").innerHTML = setupHTML(); return; }
+  who.textContent = data.student.name + " · " + ROLES[data.student.role].name;
+  const tabs = [["home","My weeks"],["company","Company"],["portfolio","Portfolio"],["settings","Settings"]];
+  const cur = typeof view === "number" ? "home" : view;
+  nav.innerHTML = tabs.map(([k,l]) => `<button class="${cur===k?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
+  $("#app").innerHTML = typeof view === "number" ? weekHTML(view) : view === "company" ? companyHTML() : view === "portfolio" ? portfolioHTML() : view === "settings" ? settingsHTML() : homeHTML();
 }
-async function loadTeacher(inp) {
-  teacherData = [];
-  for (const f of inp.files) { try { const d = JSON.parse(await f.text()); if (d.student) teacherData.push(d); } catch {} }
-  teacherData.sort((a,b) => a.student.role.localeCompare(b.student.role) || a.student.name.localeCompare(b.student.name));
-  render();
-}
-function csv() {
-  const head = ["Name","Role",...WEEKS.map((w,i)=>"Week "+(i+1)),"Total"];
-  const rows = teacherData.map(d => [d.student.name, ROLES[d.student.role].name, ...WEEKS.map((w,i)=>d.done[i+1]?"Complete":""), doneCount(d)]);
-  const text = [head,...rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type:"text/csv"})); a.download = "class-progress.csv"; a.click();
-}
-
-
-function render() { $("#app").innerHTML = teacherHTML(); }
 render();
 </script></body></html>
